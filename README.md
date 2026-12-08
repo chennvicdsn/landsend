@@ -1,1 +1,2 @@
-# landsend - just a prototype project! :)
+# landsend 
+- just a prototype project! :)
