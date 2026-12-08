@@ -1,1 +1,1 @@
-# landsend
+# landsend - just a prototype project! :)
