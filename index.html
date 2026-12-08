@@ -1452,8 +1452,10 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
   var evTab = "events", evQuery = "";
   function distUser(p) { var dx = p.xy[0] - USER[0], dy = p.xy[1] - USER[1]; return dx * dx + dy * dy; }
   function attLabel(id) { var a = ATT[id] || 30; return (a >= 100 ? "100+" : a) + " RSVP"; }
+  function relDate(t) { return String(t).replace(/^(Today|Tomorrow),\s*(.+)$/, function (x, w, md) { var d = new Date(md + ", " + new Date().getFullYear()); return isNaN(d) ? x : d.toLocaleDateString("en-US", { weekday: "short" }) + ", " + md; }); }
   function evCard(p) {
     var m = whenParts(p.when), on = !!saved[p.id];
+    m[0] = relDate(m[0]);
     return '<div class="ecard"><div class="thumb">' + CATICO[p.c] + '<span>' + CATLAB[p.c] + '</span></div><div class="cbody">' +
       '<div class="crow"><div><h3>' + p.t + '</h3><p class="by">by <b>' + authorLink(HOSTS[p.id] || "Local host") + '</b></p></div><div class="cr"><button class="lnk" data-e="view" data-id="' + p.id + '">view event</button><span class="cnt">' + attLabel(p.id) + '</span></div></div>' +
       '<div class="cfoot"><div class="facts"><span>' + IC_CAL + m[0] + '</span><span>' + IC_CLK + m[1] + '</span></div><button class="rs" data-e="rsvp" data-id="' + p.id + '" aria-label="RSVP">' + rsImg(on) + '</button></div></div></div>';
@@ -1727,7 +1729,7 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
   var pfTab = "events";
   function pfCard(e) {
     return '<div class="ecard"><div class="thumb">' + CATICO[e.c] + '<span>' + CATLAB[e.c] + '</span></div><div class="cbody"><div class="crow"><div><h3>' + e.t + '</h3><p class="by">by <b>You</b></p></div><div class="cr"><button class="lnk" data-pf="viewown">view event</button><span class="cnt">' + e.n + '</span></div></div>' +
-      '<div class="cfoot"><div class="facts"><span>' + IC_CAL + e.d + '</span><span>' + IC_CLK + e.h + '</span></div>' + (e.edit ? '<button class="editbtn" data-pf="edit1">edit ' + IC_PEN + '</button>' : '') + '</div></div></div>';
+      '<div class="cfoot"><div class="facts"><span>' + IC_CAL + relDate(e.d) + '</span><span>' + IC_CLK + e.h + '</span></div>' + (e.edit ? '<button class="editbtn" data-pf="edit1">edit ' + IC_PEN + '</button>' : '') + '</div></div></div>';
   }
   function renderProfile() {
     var guest = mode === "skip", body = "";
