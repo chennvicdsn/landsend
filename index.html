@@ -59,6 +59,9 @@ body {
 .flowsw button { font: 400 12px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--stage-ink); background: transparent; border: 0; border-radius: 5px; padding: 8px 16px; cursor: pointer; }
 .flowsw button[aria-pressed="true"] { background: var(--tab-on); color: var(--tab-on-ink); }
 .tabs button:focus-visible, .flowsw button:focus-visible, .phone button:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
+.note { display: block; width: 427px; max-width: calc(100vw - 32px); height: auto; }
+.note.side { display: none; position: absolute; left: calc(100% + 16px); top: 50%; transform: translateY(-50%); width: min(250px, calc(50vw - 219px)); max-width: none; }
+@media (min-width: 900px) { .note.side { display: block; } .note.below { display: none; } }
 .hint { font: 400 11px/1.7 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--stage-ink-soft); text-align: center; margin: 0; }
 html:root:root, html:root[data-theme="dark"] { --stage: #7aba5f; --stage-ink: #272727; --stage-ink-soft: #ececec; --tab-bg: rgba(255,255,255,.55); --tab-on: #272727; --tab-on-ink: #f7f7f7; }
 
@@ -766,8 +769,9 @@ html:root:root, html:root[data-theme="dark"] { --stage: #7aba5f; --stage-ink: #2
       </section>
 
     </div>
+    <img class="note side" src="note.svg" alt="Tap through it like the app. The top buttons jump to the intro or home; the toggle switches between the signed-up and guest versions.">
   </div>
-  <p class="hint">Tap through it like the app. The top buttons jump to the intro or home; the toggle switches between the signed-up and guest versions.</p>
+  <img class="note below" src="note.svg" alt="Tap through it like the app. The top buttons jump to the intro or home; the toggle switches between the signed-up and guest versions.">
 </div>
 
 <script src="newev.js"></script>
