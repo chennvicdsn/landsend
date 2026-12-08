@@ -289,7 +289,8 @@ html:root:root, html:root[data-theme="dark"] { --stage: #7aba5f; --stage-ink: #2
 .detail .dback { position: absolute; z-index: 2; left: 18px; top: 22px; height: 28px; padding: 0 12px 0 6px; border: 0; border-radius: 6px; background: rgba(39,39,39,.45); color: #fff; font: 500 14px var(--text); display: flex; align-items: center; gap: 4px; cursor: pointer; }
 .detail .dmore { position: absolute; z-index: 2; right: 14px; top: 22px; width: 36px; height: 28px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .detail .head { position: relative; z-index: 1; margin-top: -106px; padding: 0 20px; }
-.detail .head .pill { display: block; height: 32px; width: auto; max-width: none; }
+.detail .head .pill, .detail .head .tchip { display: block; height: 32px; width: auto; max-width: none; }
+.detail .head .chiprow { display: flex; align-items: flex-start; gap: 0; }
 .detail h1 { margin: 18px 0 0; font: 500 22px/1.2 var(--text); color: var(--slate); }
 .detail .hby { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; font: 400 14px var(--text); color: var(--cobblestone); }
 .detail .hby b { font-weight: 600; color: var(--slate); }
@@ -1368,7 +1369,7 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
     return '<div class="cm"><span class="av"></span><div><div class="nm">' + c[0] + '<em>' + c[1] + '</em></div><p>' + c[2] + '</p><button class="cl" data-n="' + c[3] + '">' + IC_CLAP_S + '<span>' + (c[3] || "") + '</span></button></div><span class="dd" style="color:#bababa">' + IC_DOTS + '</span></div>';
   }
   function openDetail(id) {
-    var p = PINS[id], m = whenParts(p.when), on = !!saved[id];
+    var p = PINS[id], m = whenParts(p.when), on = !!saved[id]; if (chipKind(p) === "month") m[0] = monthDate(m[0]);
     var base = COMMENTS_BY[id] || COMMENTS_BY[0], want = COMMENT_N[id] == null ? 3 : COMMENT_N[id];
     COMMENTS = base.slice(0, want);
     COMMENTS = COMMENTS.concat(EXTRA[id] || []);
@@ -1376,7 +1377,7 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
     if (SIMPLE_BY[id]) COMMENTS = COMMENTS.concat([SIMPLE_BY[id]]);
     COMMENTS = COMMENTS.map(function (c, i) { return [c[0], c[1], c[2], clapsFor(id, i, c[2])]; });
     detail.innerHTML = '<div class="hero"></div><button class="dback" data-d="back">' + IC_BACK + 'Back</button><button class="dmore" data-d="more" style="color:#fff" aria-label="More">' + IC_DOTS + '</button>' +
-      '<div class="head"><img class="pill" alt="' + CATS[p.c].n + '" src="' + PILL[p.c] + '"><h1>' + p.t + '</h1>' +
+      '<div class="head"><div class="chiprow"><img class="pill" alt="' + CATS[p.c].n + '" src="' + PILL[p.c] + '">' + timeChip(p) + '</div><h1>' + p.t + '</h1>' +
       '<div class="hby"><span>by <b>' + authorLink(HOSTS[id] || "Local host") + '</b></span><span class="going"><span class="avs"><i></i><i></i></span><u>+ ' + (ATT[id] || 30) + ' others</u></span></div></div>' +
       '<div class="facts"><span>' + IC_CAL + m[0] + '</span><span>' + IC_CLK + m[1] + '</span><span>' + IC_PIN + (LOCS[id] || p.h) + '</span></div>' +
       '<div class="body" id="dbody"><div>' + p.d + ' Come hungry, bring friends, and stay a while. Everyone in the neighborhood is welcome.</div><ul><li>Local makers and neighborhood favorites</li><li>Family friendly and easy to get to by Muni</li><li>Rain or shine — check back here for updates</li></ul></div>' +
