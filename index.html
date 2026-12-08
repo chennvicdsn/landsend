@@ -340,10 +340,11 @@ html:root:root, html:root[data-theme="dark"] { --stage: #7aba5f; --stage-ink: #2
 .evp .callout svg { display: block; margin: 0 auto 14px; }
 .evp .callout button { margin-top: 12px; height: 36px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--slate); color: #fff; font: 400 15px var(--text); cursor: pointer; }
 .evp .sec { margin: 22px 0 8px; font: 400 14px var(--text); color: var(--graphite); }
-.evp .ecard { display: flex; gap: 12px; background: #fff; border-radius: 8px; padding: 10px; margin-bottom: 9px; box-sizing: content-box; height: 70px; overflow: hidden; }
+.evp .ecard { display: flex; gap: 12px; background: #fff; border-radius: 8px; padding: 10px; margin-bottom: 9px; box-sizing: content-box; height: auto; min-height: 70px; overflow: hidden; }
 .evp .thumb { flex: none; width: 60px; height: 70px; border-radius: 4px; background: var(--fog); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 200 11px/1.15 var(--text); color: var(--graphite); text-align: center; align-self: center; }
 .evp .av { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--marble); margin: 2px 4px 0 0; }
-.evp .cbody { flex: 1; min-width: 0; height: 70px; position: relative; }
+.evp .cbody { flex: 1; min-width: 0; min-height: 70px; position: relative; }
+.evp .cbody:has(.cfoot) { display: flex; flex-direction: column; }
 .evp .crow { display: flex; justify-content: space-between; gap: 8px; min-width: 0; }
 .evp .crow > div:first-child { flex: 1; min-width: 0; }
 .evp .ecard h3 { margin: 0; font: 400 15px/1.15 var(--text); color: var(--slate); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -354,7 +355,7 @@ html:root:root, html:root[data-theme="dark"] { --stage: #7aba5f; --stage-ink: #2
 .evp .lnk { border: 0; background: transparent; padding: 0; font: 400 12px var(--text); color: var(--slate); text-decoration: underline; cursor: pointer; white-space: nowrap; }
 .evp .lnk::after { content: " \203A"; display: inline-block; text-decoration: none; }
 .evp .cnt { font: italic 400 11px var(--text); color: var(--cobblestone); display: inline-flex; align-items: center; gap: 4px; }
-.evp .cfoot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; }
+.evp .cfoot { position: static; margin-top: auto; padding-top: 4px; display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; }
 .evp .facts { display: flex; flex-wrap: wrap; gap: 3px 9px; font: 400 12px/1 var(--text); padding-bottom: 2px; color: var(--cobblestone); }
 .evp .facts span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .evp .rs { flex: none; width: 74px; height: 25px; margin: 0 -2px -2px 0; padding: 0; border: 0; background: transparent; cursor: pointer; display: block; }
