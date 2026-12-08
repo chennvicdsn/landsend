@@ -1470,10 +1470,14 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
     $("#evq").placeholder = evTab === "events" ? "Search for an event..." : "Search for a playlist...";
     if (evTab === "events") {
       var list = PINS.filter(function (p) { return !q || (p.t + " " + p.h + " " + (HOSTS[p.id] || "") + " " + CATS[p.c].n).toLowerCase().indexOf(q) >= 0; });
+      var live = q ? [] : list.filter(function (p) { return p.tags.indexOf("now") >= 0; }).sort(function (a, b) { return distUser(a) - distUser(b); }).slice(0, 6), lids = {};
+      live.forEach(function (p) { lids[p.id] = 1; });
+      list = list.filter(function (p) { return !lids[p.id]; });
       var near = list.slice().sort(function (a, b) { return distUser(a) - distUser(b); }).slice(0, q ? 99 : 4), ids = {};
       near.forEach(function (p) { ids[p.id] = 1; });
       var pop = list.filter(function (p) { return !ids[p.id]; }).sort(function (a, b) { return (ATT[b.id] || 0) - (ATT[a.id] || 0); });
       var calloutE = '<div class="callout">' + IC_FLAG + 'looking for something that’s not here?<br>be the first to create the event!<br><button data-e="add">create an event</button></div>';
+      if (live.length) body += '<div class="sec">Happening now</div>' + live.map(evCard).join("");
       if (near.length) body += '<div class="sec">' + (q ? "Results" : "Events near you") + '</div>' + near.map(evCard).join("");
       if (pop.length) body += '<div class="sec">Popular right now</div>' + pop.map(evCard).join("");
       if (!list.length) body += '<div class="none">No events match “' + q.replace(/</g, "&lt;") + '”</div>';
