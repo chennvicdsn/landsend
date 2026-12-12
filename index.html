@@ -576,6 +576,12 @@ html:root:root, html:root[data-theme="dark"] { --stage: #7aba5f; --stage-ink: #2
 .fsheet .fch[aria-pressed="true"] { background: var(--slate); color: #fff; }
 .fsheet .fvm { margin: 18px 0 0 4px; padding: 0; border: 0; background: transparent; font: 400 12px var(--text); color: var(--slate); text-decoration: underline; cursor: pointer; }
 /* ---------- calendar sheet (pops up over filters, same motion) ---------- */
+.cscrim { position: absolute; inset: 0; z-index: 16; background: rgba(39,39,39,.5); animation: scrimin .28s ease-out; }
+.cscrim.hi { z-index: 22; }
+.cscrim[hidden] { display: none; }
+.cscrim.out { animation: scrimout .26s ease-in forwards; }
+@keyframes scrimin { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scrimout { from { opacity: 1; } to { opacity: 0; } }
 .csheet.hi { z-index: 23; }
 .calbtn { border: 0; background: transparent; padding: 0; margin: 0; display: flex; align-items: center; cursor: pointer; }
 .csheet { position: absolute; left: 0; right: 0; top: 52px; bottom: 0; z-index: 17; background: var(--off-white); border-radius: 22px 22px 0 0; box-shadow: 0 -4px 22px rgba(39,39,39,.18); display: flex; flex-direction: column; animation: up .3s ease-out; }
@@ -767,6 +773,7 @@ html:root:root, html:root[data-theme="dark"] { --stage: #7aba5f; --stage-ink: #2
             </div>
             <div class="ffoot"><button class="fclr" data-f="clear">Clear All</button><button class="fapply" data-f="apply">Apply Changes</button></div>
           </div>
+          <div class="cscrim" id="cscrim" hidden></div>
           <div class="csheet" id="csheet" hidden role="dialog" aria-label="Calendar">
             <div class="chead"><button class="cback" data-k="back"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="#272727" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L2.5 10 9 18"/></svg>Calendar</button></div>
             <div class="cscroll" id="cscroll"><div class="csel" id="csel"></div><div id="cmonths"></div></div>
@@ -1370,7 +1377,7 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
   function parseDay(v) { var m = /(\d\d)\/(\d\d)\/(\d{4})/.exec(v || ""); return m ? dayNo(new Date(+m[3], +m[1] - 1, +m[2])) : null; }
   function fmtDay(n) { var d = noDay(n); return ("0" + (d.getMonth() + 1)).slice(-2) + "/" + ("0" + d.getDate()).slice(-2) + "/" + d.getFullYear(); }
   function openCal(ctx) {
-    calCtx = ctx || "filters"; csheet.classList.toggle("hi", calCtx === "create");
+    calCtx = ctx || "filters"; csheet.classList.toggle("hi", calCtx === "create"); var scr = $("#cscrim"); scr.classList.toggle("hi", calCtx === "create"); scr.classList.remove("out"); scr.hidden = false;
     buildMonths();
     if (calCtx === "create") { var inp = $("#cre-date"), t0 = (inp ? inp.value : "").split("\u2013"), a0 = parseDay(t0[0]), b0 = t0[1] ? parseDay(t0[1]) : null; CW = { a: a0, b: b0 }; }
     else CW = { a: CAL.a, b: CAL.b };
@@ -1380,8 +1387,8 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
   }
   function closeCal() {
     if (csheet.hidden || cOut) return;
-    cOut = 1; csheet.classList.add("out");
-    setTimeout(function () { csheet.hidden = true; csheet.classList.remove("out"); cOut = 0; }, 270);
+    cOut = 1; csheet.classList.add("out"); $("#cscrim").classList.add("out");
+    setTimeout(function () { csheet.hidden = true; csheet.classList.remove("out"); $("#cscrim").hidden = true; cOut = 0; }, 270);
   }
   function syncCalLabel() {
     var b = $(".fcal", fsheet), t = rangeText(CAL, false), el = b.querySelector(".fcr");
