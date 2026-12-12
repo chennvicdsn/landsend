@@ -397,20 +397,20 @@ html:root:root, html:root[data-theme="dark"] { --stage: #7aba5f; --stage-ink: #2
 .cre .ibox svg, .cdr .ibox svg { flex: none; }
 .cre .ibox input, .cdr .ibox input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; font: inherit; color: var(--slate); outline: 0; padding: 0; }
 .cre .ibox input::placeholder, .cdr .ibox input::placeholder { color: var(--cobblestone); opacity: 1; }
-.cre .ibox.pk { position: relative; z-index: 3; }
-.cre .pkbtn { display: block; width: 100%; height: 41px; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 5px; }
-.cre .ibox.pk.open .pkbtn img { filter: none; }
-.cre .pkbtn:focus-visible, .cre .pkopt:focus-visible { outline: 2px solid #272727; outline-offset: 2px; }
-.cre .pkmenu { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; padding: 6px; border-radius: 12px; background: linear-gradient(160deg, rgba(255,255,255,.9), rgba(246,246,246,.82)); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(255,255,255,.8); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 14px 32px rgba(39,39,39,.18); animation: up .18s ease-out; }
-.cre .pkopt { position: relative; display: block; width: 100%; height: 41px; padding: 0; border: 0; border-radius: 5px; background: transparent; cursor: pointer; overflow: hidden; }
-.cre .pkopt img { display: block; width: calc(100% + 12px); max-width: none; height: 100%; margin-left: -6px; pointer-events: none; }
-.cre .pkopt + .pkopt::before { content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 1px; background: rgba(39,39,39,.12); }
-.cre .pkopt:hover::before, .cre .pkopt[aria-selected="true"]::before, .cre .pkopt[aria-selected="true"] + .pkopt::before, .cre .pkopt:hover + .pkopt::before { opacity: 0; }
-.cre .pkopt:hover, .cre .pkopt:focus-visible { background: rgba(39,39,39,.06); }
-.cre .pkopt[aria-selected="true"] { background: rgba(39,39,39,.08); }
-.cre .pkopt[aria-selected="true"]::after { content: ""; position: absolute; right: 16px; top: 50%; width: 6px; height: 11px; margin-top: -8px; border: solid #272727; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
-.cre .ibox.pk { padding: 0; border: 0; height: 41px; display: block; line-height: 0; }
-.cre .ibox.pk img { display: block; width: 100%; height: 100%; pointer-events: none; }
+:is(.cre, .cdr) .ibox.pk { position: relative; z-index: 3; }
+:is(.cre, .cdr) .pkbtn { display: block; width: 100%; height: 41px; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 5px; }
+:is(.cre, .cdr) .ibox.pk.open .pkbtn img { filter: none; }
+:is(.cre, .cdr) .pkbtn:focus-visible, .cre .pkopt:focus-visible { outline: 2px solid #272727; outline-offset: 2px; }
+:is(.cre, .cdr) .pkmenu { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; padding: 6px; border-radius: 12px; background: linear-gradient(160deg, rgba(255,255,255,.9), rgba(246,246,246,.82)); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(255,255,255,.8); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 14px 32px rgba(39,39,39,.18); animation: up .18s ease-out; }
+:is(.cre, .cdr) .pkopt { position: relative; display: block; width: 100%; height: 41px; padding: 0; border: 0; border-radius: 5px; background: transparent; cursor: pointer; overflow: hidden; }
+:is(.cre, .cdr) .pkopt img { display: block; width: calc(100% + 12px); max-width: none; height: 100%; margin-left: -6px; pointer-events: none; }
+:is(.cre, .cdr) .pkopt + .pkopt::before { content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 1px; background: rgba(39,39,39,.12); }
+:is(.cre, .cdr) .pkopt:hover::before, .cre .pkopt[aria-selected="true"]::before, .cre .pkopt[aria-selected="true"] + .pkopt::before, .cre .pkopt:hover + .pkopt::before { opacity: 0; }
+:is(.cre, .cdr) .pkopt:hover, .cre .pkopt:focus-visible { background: rgba(39,39,39,.06); }
+:is(.cre, .cdr) .pkopt[aria-selected="true"] { background: rgba(39,39,39,.08); }
+:is(.cre, .cdr) .pkopt[aria-selected="true"]::after { content: ""; position: absolute; right: 16px; top: 50%; width: 6px; height: 11px; margin-top: -8px; border: solid #272727; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
+:is(.cre, .cdr) .ibox.pk { padding: 0; border: 0; height: 41px; display: block; line-height: 0; }
+:is(.cre, .cdr) .ibox.pk img { display: block; width: 100%; height: 100%; pointer-events: none; }
 .cre .ibox select, .cdr .ibox select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
 .cre .ibox .sel, .cdr .ibox .sel { flex: 1; }
 .cre .ibox .sel.has, .cdr .ibox .sel.has { color: var(--slate); }
@@ -434,6 +434,8 @@ html:root:root, html:root[data-theme="dark"] { --stage: #7aba5f; --stage-ink: #2
 .cscrim.out { animation: fadeout .26s ease-in forwards; }
 .cdr { position: absolute; left: 0; right: 0; bottom: 0; z-index: 23; background: linear-gradient(#ececec 55%, #fff); border-radius: 20px 20px 0 0; padding: 14px 22px 34px; box-shadow: 0 -4px 22px rgba(39,39,39,.18); animation: up .3s ease-out; }
 .cdr.out { animation: sdown .26s ease-in forwards; }
+.cdr .ibox.pk { margin-top: 12px; }
+.cdr .pkmenu { top: auto; bottom: calc(100% + 6px); }
 .cdr .grab { width: 44px; height: 5px; border-radius: 3px; background: var(--stone); margin: 0 auto; }
 .cdr h3 { margin: 6px 0 0; text-align: center; font: 400 22px/1.3 var(--text); color: var(--slate); }
 .cdr .line { height: 1px; background: var(--marble); margin: 14px 4px 0; }
@@ -576,10 +578,10 @@ html:root:root, html:root[data-theme="dark"] { --stage: #7aba5f; --stage-ink: #2
 .fsheet .fch[aria-pressed="true"] { background: var(--slate); color: #fff; }
 .fsheet .fvm { margin: 18px 0 0 4px; padding: 0; border: 0; background: transparent; font: 400 12px var(--text); color: var(--slate); text-decoration: underline; cursor: pointer; }
 /* ---------- calendar sheet (pops up over filters, same motion) ---------- */
-.cscrim { position: absolute; inset: 0; z-index: 16; background: rgba(39,39,39,.5); animation: scrimin .28s ease-out; }
-.cscrim.hi { z-index: 22; }
-.cscrim[hidden] { display: none; }
-.cscrim.out { animation: scrimout .26s ease-in forwards; }
+.calscrim { position: absolute; inset: 0; z-index: 16; background: rgba(39,39,39,.5); animation: scrimin .28s ease-out; }
+.calscrim.hi { z-index: 22; }
+.calscrim[hidden] { display: none; }
+.calscrim.out { animation: scrimout .26s ease-in forwards; }
 @keyframes scrimin { from { opacity: 0; } to { opacity: 1; } }
 @keyframes scrimout { from { opacity: 1; } to { opacity: 0; } }
 .csheet.hi { z-index: 23; }
@@ -773,7 +775,7 @@ html:root:root, html:root[data-theme="dark"] { --stage: #7aba5f; --stage-ink: #2
             </div>
             <div class="ffoot"><button class="fclr" data-f="clear">Clear All</button><button class="fapply" data-f="apply">Apply Changes</button></div>
           </div>
-          <div class="cscrim" id="cscrim" hidden></div>
+          <div class="calscrim" id="calscrim" hidden></div>
           <div class="csheet" id="csheet" hidden role="dialog" aria-label="Calendar">
             <div class="chead"><button class="cback" data-k="back"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="#272727" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L2.5 10 9 18"/></svg>Calendar</button></div>
             <div class="cscroll" id="cscroll"><div class="csel" id="csel"></div><div id="cmonths"></div></div>
@@ -1377,7 +1379,7 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
   function parseDay(v) { var m = /(\d\d)\/(\d\d)\/(\d{4})/.exec(v || ""); return m ? dayNo(new Date(+m[3], +m[1] - 1, +m[2])) : null; }
   function fmtDay(n) { var d = noDay(n); return ("0" + (d.getMonth() + 1)).slice(-2) + "/" + ("0" + d.getDate()).slice(-2) + "/" + d.getFullYear(); }
   function openCal(ctx) {
-    calCtx = ctx || "filters"; csheet.classList.toggle("hi", calCtx === "create"); var scr = $("#cscrim"); scr.classList.toggle("hi", calCtx === "create"); scr.classList.remove("out"); scr.hidden = false;
+    calCtx = ctx || "filters"; csheet.classList.toggle("hi", calCtx === "create"); var scr = $("#calscrim"); scr.classList.toggle("hi", calCtx === "create"); scr.classList.remove("out"); scr.hidden = false;
     buildMonths();
     if (calCtx === "create") { var inp = $("#cre-date"), t0 = (inp ? inp.value : "").split("\u2013"), a0 = parseDay(t0[0]), b0 = t0[1] ? parseDay(t0[1]) : null; CW = { a: a0, b: b0 }; }
     else CW = { a: CAL.a, b: CAL.b };
@@ -1387,8 +1389,8 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
   }
   function closeCal() {
     if (csheet.hidden || cOut) return;
-    cOut = 1; csheet.classList.add("out"); $("#cscrim").classList.add("out");
-    setTimeout(function () { csheet.hidden = true; csheet.classList.remove("out"); $("#cscrim").hidden = true; cOut = 0; }, 270);
+    cOut = 1; csheet.classList.add("out"); $("#calscrim").classList.add("out");
+    setTimeout(function () { csheet.hidden = true; csheet.classList.remove("out"); $("#calscrim").hidden = true; cOut = 0; }, 270);
   }
   function syncCalLabel() {
     var b = $(".fcal", fsheet), t = rangeText(CAL, false), el = b.querySelector(".fcr");
@@ -1881,6 +1883,7 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
     cre.querySelector(".go").classList.toggle("on", creItems.length > 0);
   }
   function closeItem() { var d = $(".cdr"), sc = $(".cscrim"); if (!d) return; d.classList.add("out"); sc.classList.add("out"); setTimeout(function () { d.remove(); sc.remove(); }, 260); }
+
   function openItem(i) {
     creEdit = i == null ? -1 : i; var it = creEdit >= 0 ? creItems[creEdit] : { name: "", addr: "", cat: "" };
     if ($(".cdr")) return;
@@ -1888,12 +1891,18 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
     var d = document.createElement("div"); d.className = "cdr";
     d.innerHTML = '<div class="grab"></div><h3>Add item</h3><div class="line"></div>' +
       '<label class="ibox first">' + IC_FLAG_ONLY.replace(/#848484/g, "#616161") + '<input id="it-name" type="text" placeholder="Destination name" autocomplete="off" value="' + esc(it.name) + '"></label>' +
-      '<label class="ibox">' + ROADFLAG + '<input id="it-addr" type="text" placeholder="Location address" autocomplete="off" value="' + esc(it.addr) + '">' + RCHEV + '</label>' +
-      '<label class="ibox"><span class="ci" id="it-ci" style="display:flex;width:22px;justify-content:center">' + catIcon(it.cat) + '</span><span class="sel' + (it.cat ? " has" : "") + '" id="it-catl">' + (it.cat ? CATL[it.cat] : "Choose a Category...") + '</span>' + DOWN + '<select id="it-cat"><option value="">Choose a Category...</option>' + CRE_CATS.map(function (c) { return '<option value="' + c[0] + '"' + (c[0] === it.cat ? " selected" : "") + '>' + CATL[c[0]] + '</option>'; }).join("") + '</select></label>' +
+      '<label class="ibox">' + ROADFLAG + '<input id="it-addr" type="text" placeholder="Location address" autocomplete="off" value="' + esc(it.addr) + '"></label>' +
+      '<div class="ibox pk" id="it-catbox"><button type="button" class="pkbtn" data-i="catopen" aria-haspopup="listbox" aria-expanded="false" aria-label="Category"><img id="it-catl" src="pk/pick_' + (it.cat || "default") + '.svg" alt="" draggable="false"></button><select id="it-cat" hidden><option value="">Choose a Category...</option>' + CRE_CATS.map(function (c) { return '<option value="' + c[0] + '"' + (c[0] === it.cat ? " selected" : "") + '>' + c[1] + '</option>'; }).join("") + '</select><div class="pkmenu" role="listbox" hidden>' + CRE_CATS.map(function (c) { return '<button type="button" role="option" class="pkopt" data-i="catpick" data-v="' + c[0] + '" aria-selected="' + (c[0] === it.cat) + '"><img src="pk/row_' + c[0] + '.svg" alt="" draggable="false"></button>'; }).join("") + '</div></div>' +
       '<button class="cbtn add" data-c="saveitem" type="button"><svg width="12" height="12" viewBox="0 0 12 12" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg>SAVE ITEM</button>';
     vmaps.appendChild(d);
     sc.addEventListener("click", closeItem);
-    d.addEventListener("change", function (e) { if (e.target.id === "it-cat") { var k = e.target.value; $("#it-catl").textContent = k ? CATL[k] : "Choose a Category..."; $("#it-catl").classList.toggle("has", !!k); $("#it-ci").innerHTML = catIcon(k); } });
+    function pkClose() { var mn = d.querySelector(".pkmenu"); mn.hidden = true; d.querySelector("#it-catbox").classList.remove("open"); d.querySelector(".pkbtn").setAttribute("aria-expanded", "false"); }
+    d.addEventListener("click", function (e) {
+      var pb = e.target.closest("[data-i]"), act = pb && pb.getAttribute("data-i");
+      if (act === "catopen") { var mn = d.querySelector(".pkmenu"); mn.hidden = !mn.hidden; pb.setAttribute("aria-expanded", String(!mn.hidden)); d.querySelector("#it-catbox").classList.toggle("open", !mn.hidden); return; }
+      if (act === "catpick") { var v = pb.getAttribute("data-v"); d.querySelector("#it-cat").value = v; d.querySelector("#it-catl").src = "pk/pick_" + v + ".svg"; all(".pkopt", d).forEach(function (o) { o.setAttribute("aria-selected", String(o === pb)); }); pkClose(); return; }
+      if (!e.target.closest("#it-catbox")) pkClose();
+    });
     d.addEventListener("click", function (e) {
       if (!e.target.closest('[data-c="saveitem"]')) return;
       var nm = $("#it-name").value.trim(); if (!nm) { toast("Add a destination name"); return; }
