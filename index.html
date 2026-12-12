@@ -156,8 +156,9 @@ html:root:root, html:root[data-theme="dark"] { --stage: #7aba5f; --stage-ink: #2
 .status { z-index: 30; }
 #home .home-bar { z-index: 31; background: #616161; }
 .vmaps { position: absolute; inset: 0; }
-.mapwrap { position: absolute; inset: 0; touch-action: none; cursor: grab; background: #ececec; user-select: none; -webkit-user-select: none; }
+.mapwrap { position: absolute; inset: 0; touch-action: none; cursor: default; background: #ececec; user-select: none; -webkit-user-select: none; }
 .mapwrap.dragging { cursor: grabbing; }
+.mapwrap .pin, .mapwrap .gpin { cursor: pointer; }
 #map { width: 100%; height: 100%; display: block; }
 #map text { font-family: "Mona Sans", "Helvetica Neue", Arial, sans-serif; letter-spacing: .03em; pointer-events: none; }
 .edge { position: absolute; z-index: 3; pointer-events: none; opacity: 0; font: 400 9.5px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--graphite); white-space: nowrap; }
@@ -181,7 +182,7 @@ html:root:root, html:root[data-theme="dark"] { --stage: #7aba5f; --stage-ink: #2
 
 .mchips { position: absolute; left: 0; right: 0; top: 102px; display: flex; gap: 8px; padding: 0 20px; overflow-x: auto; z-index: 4; scrollbar-width: none; }
 .mchips::-webkit-scrollbar { display: none; }
-.mchips { touch-action: pan-x; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; cursor: grab; scroll-snap-type: x proximity; padding-right: 36px; user-select: none; -webkit-user-select: none;
+.mchips { touch-action: pan-x; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; cursor: default; scroll-snap-type: x proximity; padding-right: 36px; user-select: none; -webkit-user-select: none;
 }
 .mchips ~ .mfl, .mchips ~ .mfr { position: absolute; top: 102px; height: 25px; width: 40px; z-index: 5; pointer-events: none; opacity: 0; transition: opacity .15s; }
 .mchips ~ .mfl { left: 0; background: linear-gradient(90deg, #ececec 8px, rgba(236,236,236,0)); }
@@ -1215,6 +1216,7 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
       last = { x: e.clientX, y: e.clientY };
     }
   });
+  ["pointerup", "pointercancel", "blur"].forEach(function (ev) { window.addEventListener(ev, function () { if (!Object.keys(ptrs).length) wrap.classList.remove("dragging"); }); });
   function up(e) {
     if (!ptrs[e.pointerId]) return;
     delete ptrs[e.pointerId];
