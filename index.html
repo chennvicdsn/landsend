@@ -395,6 +395,20 @@ html:root:root, html:root[data-theme="dark"] { --stage: #7aba5f; --stage-ink: #2
 .cre .ibox svg, .cdr .ibox svg { flex: none; }
 .cre .ibox input, .cdr .ibox input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; font: inherit; color: var(--slate); outline: 0; padding: 0; }
 .cre .ibox input::placeholder, .cdr .ibox input::placeholder { color: var(--cobblestone); opacity: 1; }
+.cre .ibox.pk { position: relative; z-index: 3; }
+.cre .pkbtn { display: block; width: 100%; height: 41px; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 5px; }
+.cre .ibox.pk.open .pkbtn img { filter: none; }
+.cre .pkbtn:focus-visible, .cre .pkopt:focus-visible { outline: 2px solid #272727; outline-offset: 2px; }
+.cre .pkmenu { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; padding: 6px; border-radius: 12px; background: linear-gradient(160deg, rgba(255,255,255,.9), rgba(246,246,246,.82)); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(255,255,255,.8); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 14px 32px rgba(39,39,39,.18); animation: up .18s ease-out; }
+.cre .pkopt { position: relative; display: block; width: 100%; height: 41px; padding: 0; border: 0; border-radius: 5px; background: transparent; cursor: pointer; overflow: hidden; }
+.cre .pkopt img { display: block; width: calc(100% + 12px); max-width: none; height: 100%; margin-left: -6px; pointer-events: none; }
+.cre .pkopt + .pkopt::before { content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 1px; background: rgba(39,39,39,.12); }
+.cre .pkopt:hover::before, .cre .pkopt[aria-selected="true"]::before, .cre .pkopt[aria-selected="true"] + .pkopt::before, .cre .pkopt:hover + .pkopt::before { opacity: 0; }
+.cre .pkopt:hover, .cre .pkopt:focus-visible { background: rgba(39,39,39,.06); }
+.cre .pkopt[aria-selected="true"] { background: rgba(39,39,39,.08); }
+.cre .pkopt[aria-selected="true"]::after { content: ""; position: absolute; right: 16px; top: 50%; width: 6px; height: 11px; margin-top: -8px; border: solid #272727; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
+.cre .ibox.pk { padding: 0; border: 0; height: 41px; display: block; line-height: 0; }
+.cre .ibox.pk img { display: block; width: 100%; height: 100%; pointer-events: none; }
 .cre .ibox select, .cdr .ibox select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
 .cre .ibox .sel, .cdr .ibox .sel { flex: 1; }
 .cre .ibox .sel.has, .cdr .ibox .sel.has { color: var(--slate); }
@@ -1734,7 +1748,7 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
       '<textarea class="fld" id="cre-desc" placeholder="' + (ev ? "What can we expect? List event details here!" : "Why did you make this playlist? Describe your playlist here!") + '"></textarea>';
     if (ev) {
       h += '<button class="media" data-c="media" type="button">' + CRE_IC.media + '<span>+ Add Media</span></button><input type="file" id="cre-file" accept="image/*" hidden>' +
-        '<label class="ibox" style="margin-top:28px">' + CRE_IC.cat + '<span class="sel" id="cre-catl">Choose a Category...</span>' + DOWN + '<select id="cre-cat"><option value="">Choose a Category...</option>' + CRE_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join("") + '</select></label>' +
+        '<div class="ibox pk" id="cre-catbox" style="margin-top:28px"><button type="button" class="pkbtn" data-c="catopen" aria-haspopup="listbox" aria-expanded="false" aria-label="Category"><img id="cre-catl" src="pk/pick_default.svg" alt="" draggable="false"></button><select id="cre-cat" hidden><option value="">Choose a Category...</option>' + CRE_CATS.map(function (c) { return '<option value="' + c[0] + '">' + c[1] + '</option>'; }).join("") + '</select><div class="pkmenu" role="listbox" hidden>' + CRE_CATS.map(function (c) { return '<button type="button" role="option" class="pkopt" data-c="catpick" data-v="' + c[0] + '" aria-selected="false"><img src="pk/row_' + c[0] + '.svg" alt="" draggable="false"></button>'; }).join("") + '</div></div>' +
         '<label class="ibox">' + IC_FLAG_ONLY + '<input id="cre-loc" type="text" placeholder="Location" autocomplete="off"></label>' +
         '<label class="ibox"><input id="cre-date" type="text" inputmode="numeric" maxlength="10" placeholder="MM/DD/YYYY" autocomplete="off">' + CRE_IC.cal + '</label>' +
         '<div class="times">' + [0, 1].map(function (i) { return '<div class="ibox tb">' + CLOCK + '<span class="tv" data-t="' + i + '">' + fmtT(480) + '</span><span class="step">' + SEL + '<button class="su" data-c="tup" data-i="' + i + '" aria-label="Later"></button><button class="sd" data-c="tdn" data-i="' + i + '" aria-label="Earlier"></button></span></div>'; }).join('<span>' + ARR + '</span>') + '</div>';
@@ -1771,11 +1785,14 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
         im.src = fr.result;
       };
       fr.readAsDataURL(f); return;
-    } if (e.target.id === "cre-cat") { var l = $("#cre-catl"), o = e.target.options[e.target.selectedIndex]; l.textContent = o.textContent; l.classList.toggle("has", !!e.target.value); } });
+    } if (e.target.id === "cre-cat") { $("#cre-catl").src = "pk/pick_" + (e.target.value || "default") + ".svg"; } });
   cre.addEventListener("click", function (e) {
+    var pm = cre.querySelector(".pkmenu"); if (pm && !pm.hidden && !e.target.closest("#cre-catbox")) { pm.hidden = true; cre.querySelector("#cre-catbox").classList.remove("open"); cre.querySelector(".pkbtn").setAttribute("aria-expanded", "false"); }
     var b = e.target.closest("[data-c]"); if (!b) return; var a = b.getAttribute("data-c");
     if (a === "back" || a === "discard") { cre.hidden = true; if (a === "discard") toast("Discarded"); }
     else if (a === "media") cre.querySelector("#cre-file").click();
+    else if (a === "catopen") { var mn = cre.querySelector(".pkmenu"); mn.hidden = !mn.hidden; b.setAttribute("aria-expanded", String(!mn.hidden)); cre.querySelector("#cre-catbox").classList.toggle("open", !mn.hidden); }
+    else if (a === "catpick") { var v = b.getAttribute("data-v"); cre.querySelector("#cre-cat").value = v; cre.querySelector("#cre-catl").src = "pk/pick_" + v + ".svg"; all(".pkopt", cre).forEach(function (o) { o.setAttribute("aria-selected", String(o === b)); }); cre.querySelector(".pkmenu").hidden = true; cre.querySelector("#cre-catbox").classList.remove("open"); cre.querySelector(".pkbtn").setAttribute("aria-expanded", "false"); }
     else if (a === "tup" || a === "tdn") { var i = parseInt(b.getAttribute("data-i"), 10); creT[i] = (creT[i] + (a === "tup" ? 30 : -30) + 1440) % 1440; cre.querySelector('[data-t="' + i + '"]').textContent = fmtT(creT[i]); }
     else if (a === "additem") openItem(-1);
     else if (a === "edititem") { if (e.target.closest(".rx")) return; openItem(parseInt(b.getAttribute("data-i"), 10)); }
