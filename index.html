@@ -1924,7 +1924,7 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
   var guideSaved = {}, placeSaved = {};
   var GC = { food: "flag", outdoors: "outdoors", rec: "rec", attractions: "attractions" };
   var IC_FLAG_ONLY = IC_FLAG.replace(/width="58" height="58" viewBox="[^"]*"/, 'width="24" height="24" viewBox="8 7 37 41"').replace(/d="M28\.7861 0C[^"]*?(M24\.6152 20\.9033)/, 'd="$1').replace(/fill="#A8A8A8"/, 'fill="#848484"');
-  function gIcon(k) { return k === "food" ? IC_FLAG_ONLY : CATICO[GC[k]]; }
+  function gIcon(k) { return k === "food" ? IC_FLAG_ONLY : k === "location" ? CATICO.location : (CATICO[GC[k]] || CATICO[k] || IC_FLAG_ONLY); }
   var guideEl = document.createElement("div"); guideEl.className = "guide evp"; guideEl.hidden = true; vmaps.appendChild(guideEl);
   function pillSave(on, sm) { return '<svg width="10" height="13" viewBox="0 0 10 13"><path fill="#272727" d="M1 0h8a1 1 0 0 1 1 1v12L5 9.6 0 13V1a1 1 0 0 1 1-1z"/></svg>' + (on ? "Saved" : "Save"); }
   function openGuide(i) {
@@ -1932,12 +1932,12 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
     guideEl.setAttribute("data-i", i);
     guideEl.innerHTML = '<div class="gtop"><button class="gback" data-g="back"><svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="#272727" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2L3.5 8l6 6"/></svg>Back</button><button class="gdots" data-g="dots" aria-label="More">' + IC_DOTS + '</button></div>' +
       '<div class="ghead"><div><h1>' + esc(l[0]) + '</h1><p class="gby">by ' + authorLink(l[1]) + (g.tag ? '<span class="tag">' + g.tag + '</span>' : '') + '</p></div>' +
-      '<div class="gsave"><button class="pillsave' + (on ? ' on' : '') + '" data-g="save">' + pillSave(on) + '</button><i>' + l[3] + '</i></div></div>' +
+      '<div class="gsave">' + (l[1] === "You" ? '' : '<button class="pillsave' + (on ? ' on' : '') + '" data-g="save">' + pillSave(on) + '</button>') + '<i>' + l[3] + '</i></div></div>' +
       '<button class="gmap" data-g="map">view on map</button><p class="gdesc">' + g.d + '</p>' +
       '<div class="grx"><span>' + IC_CLAP + g.r[0] + '</span><span>' + IC_CMT + (g.r[1] || "") + '</span><span>' + IC_SEND + g.r[2] + '</span></div>' +
       '<div class="gl">' + g.p.map(function (p, n) {
         var k = i + "-" + n, so = !!placeSaved[k];
-        return '<div class="gcard"><span class="gthumb">' + gIcon(p[2]) + '</span><div class="gtx"><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p></div><div class="gr"><button class="gmap" data-g="map" data-n="' + n + '">view on map</button><button class="pillsave sm' + (so ? ' on' : '') + '" data-g="psave" data-k="' + k + '">' + pillSave(so) + '</button></div></div>';
+        return '<div class="gcard"><span class="gthumb">' + gIcon(p[2]) + '</span><div class="gtx"><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p></div><div class="gr"><button class="gmap" data-g="map" data-n="' + n + '">view on map</button>' + (l[1] === "You" ? '' : '<button class="pillsave sm' + (so ? ' on' : '') + '" data-g="psave" data-k="' + k + '">' + pillSave(so) + '</button>') + '</div></div>';
       }).join("") + '</div>';
     guideEl.scrollTop = 0; guideEl.hidden = false;
   }
@@ -1979,7 +1979,7 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
   function showGuideOnMap(i, n) {
     guideEl.hidden = true; aprof.hidden = true; closeSheet(); showView("maps");
     gmode = i; var g = GUIDES[i];
-    GP = g.p.map(function (p, j) { return { xy: V(p[3], p[4]), el: null, j: j }; });
+    GP = g.p.map(function (p, j) { return { xy: p[5] || V(p[3], p[4]), el: null, j: j }; });
     gpinsG.innerHTML = GP.map(function (o, j) { return '<g class="gpin" data-n="' + j + '" role="button" tabindex="-1" aria-label="' + esc(g.p[j][0]) + '"><g class="pp"><g class="gm"><g transform="scale(.92) translate(-18.5 -42.15)">' + GPIN + '</g></g></g></g>'; }).join("");
     all(".gpin", gpinsG).forEach(function (el, j) { GP[j].el = el; });
     pinsG.style.display = "none"; vmaps.classList.add("guide-mode");
@@ -2139,6 +2139,15 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
     PF_EV.unshift({ t: OWN[id].t, c: cat, d: whenDay("Today"), h: hrs, n: "0 saved", sec: "Coming up", edit: 1, oid: id });
     if (typeof renderProfile === "function") renderProfile();
   }
+  var MYPL = [];
+  function addOwnPlaylist() {
+    var items = creItems.slice(), idx = PLAYLISTS.length;
+    PLAYLISTS.push([$("#cre-title").value.trim(), "You", items.length, "0 saves", 1]);
+    GUIDES.push({ d: $("#cre-desc").value.trim() || "No description yet.", tag: "", r: [0, 0, 0], p: items.map(function (it, n) { return [it.name, it.addr || "", it.cat || "location", 0, 0, ownXY(it.name + " " + (it.addr || ""), idx * 10 + n)]; }) });
+    MYPL.push(idx);
+    if (typeof renderProfile === "function") renderProfile();
+    if (typeof renderEvents === "function") renderEvents();
+  }
   function creSync() { if (cre.dataset.kind === "event") { cre.querySelector(".go").classList.toggle("on", !!$("#cre-title").value.trim()); return; } var any = [].some.call(cre.querySelectorAll(".item input"), function (i) { return i.value.trim(); }); cre.querySelector(".go").classList.toggle("on", any); }
   cre.addEventListener("input", function (e) {
     if (cre.dataset.kind === "event" && e.target.id === "cre-title") creSync();
@@ -2173,7 +2182,7 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
     else if (a === "rmitem") { e.stopPropagation(); creItems.splice(parseInt(b.getAttribute("data-i"), 10), 1); creList(); }
     else if (a === "go") {
       var k = b.getAttribute("data-k"); if (!$("#cre-title").value.trim()) { toast("Add a title first"); return; }
-      cre.hidden = true; if (k === "event") addOwnEvent(); toast(k === "event" ? "Event created!" : "Playlist created!");
+      cre.hidden = true; if (k === "event") addOwnEvent(); else addOwnPlaylist(); toast(k === "event" ? "Event created!" : "Playlist created!");
     }
   });
   document.addEventListener("click", function (e) {
@@ -2210,7 +2219,7 @@ var POLY = {"s":"M637 9153l-5 4l1 14l8 36l30 107l15 96l24 92l2 40l25 75l29 114l3
       var ev = PINS.filter(function (p) { return saved[p.id]; });
       body = ev.length ? ev.map(evCard).join("") : '<div class="none">No saved events yet.<br>Save events and they’ll show up here.</div>';
     } else if (pfPage === "playlists" && pfTab === "mine") {
-      body = '<div class="callout">' + IC_FLAG + 'have an itinerary you wanna share?<br>be the first to create that guide!<br><button data-pf="newplaylist">create a playlist</button></div>';
+      body = MYPL.length ? MYPL.slice().reverse().map(function (i) { return plCard(PLAYLISTS[i]); }).join("") : '<div class="callout">' + IC_FLAG + 'have an itinerary you wanna share?<br>be the first to create that guide!<br><button data-pf="newplaylist">create a playlist</button></div>';
     } else if (pfPage === "playlists") {
       var gd = PLAYLISTS.filter(function (l, i) { return guideSaved[i]; });
       body = gd.length ? gd.map(plCard).join("") : '<div class="none">No saved playlists yet.<br>Save guides and they’ll show up here.</div>';
